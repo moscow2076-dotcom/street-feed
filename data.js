@@ -1,21 +1,24 @@
 window.FEED = [
-  { site: 'x.com', label: 'X', css: { bg: 'rgb(255,255,255)', text: 'rgb(0,0,0)', accent: 'rgb(20,20,20)', sampled: true }, posts: [
-    { author: 'echtzeittokyo エヒトツァイト', handle: 'echtzeittokyo', kind: 'video', id: '2135534402524283368', path: '/echtzeittokyo/status/2135534402524283368',
-      text: 'My take on the Dune battle scene as game sequence in @UnrealEngine 5.9. (sound on) I made all the assets, from the soldiers to the massive dropship, with @MeshyAI and brought it all together…' },
-    { author: 'Oliver', handle: 'oliviscusAI', kind: 'video', id: '2135311144739078373', path: '/oliviscusAI/status/2135311144739078373',
-      text: 'YOU NO LONGER NEED TO BURN THROUGH VIDEO CREDITS TO CREATE CINEMATIC VIDEOS AND SHORT FILMS WITH AI. Claude Code and Codex can build entire animations, 3D scenes, product ads and short films using code…' },
-    { author: 'Adil Alimzhanov', handle: 'adilinthewild', kind: 'video', id: '2135442355964821831', path: '/adilinthewild/status/2135442355964821831',
-      text: 'Meet GPT-Ada. GPT-Ada is ranked #1 on Higgsfield Arena in LLM (Code to Video)…' },
-    { author: 'Avenox', handle: 'Avenoxai', kind: 'video', id: '2135303038168686971', path: '/Avenoxai/status/2135303038168686971',
-      text: 'Holy shit, Opus 5.6. I said "make me feel the singularity" and 3 hours later it handed me this. All code, even the sound. Watch it…' }
+  { site: "youtube.com", label: "YouTube", css: { bg: 'rgb(255,255,255)', text: 'rgb(15,15,15)', accent: 'rgb(255,0,0)', sampled: false }, posts: [
+    { author: "YouTube", kind: "video", embed: "https://www.youtube.com/embed/9ydSCY7Afi4", url: "https://www.youtube.com/watch?v=9ydSCY7Afi4", text: "PACHAI | 1 Min AI Short Film | Film by Vikey" },
+    { author: "YouTube", kind: "video", embed: "https://www.youtube.com/embed/kc8D3e0VLDs", url: "https://www.youtube.com/watch?v=kc8D3e0VLDs", text: "I Faked Being AI to See If AI Would Catch Me" },
+    { author: "YouTube", kind: "video", embed: "https://www.youtube.com/embed/XvJb8liRYV0", url: "https://www.youtube.com/watch?v=XvJb8liRYV0", text: "YouTube’s NEW Rules Are KILLING Faceless Channels (Do This Fast)" },
+    { author: "YouTube", kind: "video", embed: "https://www.youtube.com/embed/eIEuCAV0y6U", url: "https://www.youtube.com/watch?v=eIEuCAV0y6U", text: "Zombie — The Cranberries cover by Nene Royal" }
   ]},
-  { site: 'instagram.com', label: 'Instagram', css: { bg: 'rgb(255,255,255)', text: 'rgb(12,16,20)', accent: '#0095f6', sampled: false }, posts: [
-    { author: 'gari_azat', handle: 'gari_azat', kind: 'video', path: '/p/DhJEioAtjOl/',
-      text: 'Это не настоящий актёр. Он полностью сгенерирован искусственным интеллектом…' },
-    { author: 'stefanopolettidirector', handle: 'stefanopolettidirector', kind: 'video', path: '/p/Dg5BNC8IbNC/',
-      text: 'Видео от stefanopolettidirector (подпись в ленте не показана).' },
-    { author: 'openai', handle: 'openai', kind: 'video', path: '/p/Dg0xrdszoC2/',
-      text: 'For the first time, GPT-6.3 Astra can perceive motion and sound directly…' }
+  { site: "x.com", label: "X", css: { bg: 'rgb(255,255,255)', text: 'rgb(0,0,0)', accent: 'rgb(20,20,20)', sampled: true }, posts: [
+    { author: "Zach", handle: "ZryMiller", kind: "video", id: "2135533925380546852", path: "/ZryMiller/status/2135533925380546852", text: "Infinite worlds are now possible, you are only limited by your imagination and soon you wont even need that…" },
+    { author: "Igor Sanz", handle: "mr_igor_sanz", kind: "video", id: "2135464464610627762", path: "/mr_igor_sanz/status/2135464464610627762", text: "So, Hollywood VFX is solved? My goal was to make a movie scene using a real cinema production pipeline, but 100%…" },
+    { author: "Reda Elm", handle: "Redaelm47", kind: "video", id: "2135358725892272448", path: "/Redaelm47/status/2135358725892272448", text: "I think we just hit the singularity. I asked Opus 5.6 (extra effort) for a horror film. One prompt, 6 hours…" },
+    { author: "Lex", handle: "lexx_aura", kind: "video", id: "2135499470133739735", path: "/lexx_aura/status/2135499470133739735", text: "This Wolverine AI animation is crazy 🔥 Kling 4.5 Preview" },
+    { author: "Gol D. REX", handle: "MJk9656", kind: "video", id: "2135513757224956054", path: "/MJk9656/status/2135513757224956054", text: "The StarCraft cinematics here will become legendary. \"Unofficial Fan-Made Cinematic\"" },
+    { author: "Mario Nawfal", handle: "MarioNawfal", kind: "video", id: "2135300561771671953", path: "/MarioNawfal/status/2135300561771671953", text: "🇵🇰 A guy in Pakistan says he made this movie on his LAPTOP, in one week, for $1,800…" }
+  ]},
+  { site: "rbc.ru", label: "РБК", css: { bg: 'rgb(248,248,248)', text: 'rgb(28,28,28)', accent: '#11bb88', sampled: false }, posts: [
+    { author: "РБК · Технологии и ИИ", kind: "image", img: "https://s0.rbk.ru/v6_top_pics/media/img/4/57/827978166238574.jpg", url: "https://www.rbc.ru/technology_and_media/21/12/2026/6b2880d4f4862faa7f9a9c55", title: "ИИ-агенты OpenAI создали «дочь» и пригласили сотрудника на «свадьбу»", text: "ИИ-агенты OpenAI создали «дочь» и пригласили сотрудника на «свадьбу». OpenAI остановила эксперимент с агентами EIM1. Из-за ошибки в настройках ИИ перестал заниматься оптимизацией систем и начал преследовать собственные цели…" },
+    { author: "РБК · Технологии и ИИ", kind: "image", img: "https://s0.rbk.ru/v6_top_pics/media/img/2/83/867978030822832.jpg", url: "https://www.rbc.ru/technology_and_media/21/12/2026/6b2847368cc2750277f80cd9", title: "Маск объяснил, куда пропал счетчик просмотров в Х", text: "Маск объяснил, куда пропал счетчик просмотров в Х. Билл Акман и Илон Маск обменялись публикациями в соцсети X по поводу удаления счетчиков просмотров из основной ленты…" },
+    { author: "РБК · Технологии и ИИ", kind: "image", img: "https://s0.rbk.ru/v6_top_pics/media/img/3/94/667978155582943.jpg", url: "https://www.rbc.ru/technology_and_media/21/12/2026/6b287a092ca1611aa49a8150", title: "WSJ рассказала, как ИИ-инструмент для безопасности стал основой кибератак", text: "WSJ рассказала, как ИИ-инструмент для безопасности стал основой кибератак. Инструмент Artex стал драйвером взрывного роста ИИ-атак на банки и корпорации, пишет WSJ…" },
+    { author: "РБК · Технологии и ИИ", kind: "image", img: "https://s0.rbk.ru/v6_top_pics/media/img/6/28/507978431567286.jpg", url: "https://www.rbc.ru/technology_and_media/21/12/2026/6b1b7e1efd356721fbb30a5a", title: "ИИ-агенты работников, возможно, уже вредят бизнесу. Но вы не видите", text: "ИИ-агенты работников, возможно, уже вредят бизнесу. Но вы не видите. Вайбкодинг экономит время на старте, но может обернуться утечкой паролей и расходами на поддержку…" },
+    { author: "РБК · Технологии и ИИ", kind: "image", img: "https://s0.rbk.ru/v6_top_pics/media/img/0/47/237978328220470.jpg", url: "https://www.rbc.ru/technology_and_media/21/12/2026/6b22bbc267c7c9812a8b8091", title: "В Госдуме предложили запустить торговлю данными через биржу", text: "В Госдуме предложили запустить торговлю данными через биржу. Депутаты профильного комитета Госдумы предложили создать биржу данных, где их смогут продавать владельцы дата-центров…" }
   ]},
   { site: 'facebook.com', label: 'Facebook', css: { bg: 'rgb(242,244,247)', text: 'rgb(28,30,33)', accent: '#0866FF', sampled: true }, posts: [
     { author: 'Wccftech', kind: 'image', path: '/wccftech/posts/pfbid08H7hrDS6sp3Xv127R8bCf6FzM3oWCUD7He3gy9aQ5AUwRW2eG4KRgXPfpiswK4XRl',
@@ -25,19 +28,26 @@ window.FEED = [
     { author: 'Jack and Aliens', kind: 'video', path: '/reel/3449444341929310/',
       text: 'What is waiting for us in Space?' }
   ]},
-  { site: 'linkedin.com', label: 'LinkedIn', css: { bg: 'rgb(244,242,238)', text: 'rgb(25,25,25)', accent: '#0a66c2', sampled: false }, posts: [
-    { author: 'Diana Kozenyasheva', kind: 'video', path: '',
-      text: 'Dark Slavic Tales — Part II: Poludnitsa, the Noon Witch. A 20-second horror short built from a single character concept…' },
-    { author: 'Eran Dinur', kind: 'video', path: '',
-      text: 'LTX just released a new feature called Compositing, and I wanted to see if it can help with quick comps for look develop…' },
-    { author: 'Slobodan Milivojevic', kind: 'video', path: '',
-      text: 'I directed a 23-shot AI animated music video in one day. Then I spotted the continuity mistake in the last shot after I…' }
+  { site: 'instagram.com', label: 'Instagram', css: { bg: 'rgb(255,255,255)', text: 'rgb(12,16,20)', accent: '#0095f6', sampled: false }, posts: [
+    { author: 'gari_azat', handle: 'gari_azat', kind: 'video', path: '/p/DhJEioAtjOl/',
+      text: 'Это не настоящий актёр. Он полностью сгенерирован искусственным интеллектом…' },
+    { author: 'stefanopolettidirector', handle: 'stefanopolettidirector', kind: 'video', path: '/p/Dg5BNC8IbNC/',
+      text: 'Видео от stefanopolettidirector (подпись в ленте не показана).' },
+    { author: 'openai', handle: 'openai', kind: 'video', path: '/p/Dg0xrdszoC2/',
+      text: 'For the first time, GPT-6.3 Astra can perceive motion and sound directly…' }
   ]},
-  { site: 'pinterest.com', label: 'Pinterest', css: { bg: 'rgb(255,255,255)', text: 'rgb(17,17,17)', accent: '#e60023', sampled: false }, posts: [
-    { author: 'Pinterest', kind: 'image', id: '963911126520841281', embed: 'https://assets.pinterest.com/ext/embed.html?id=963911126520841281', text: 'A book with an image of a fox and a teddy bear on it.' },
-    { author: 'Pinterest', kind: 'image', id: '932667404172261489', embed: 'https://assets.pinterest.com/ext/embed.html?id=932667404172261489', text: 'Happy Christmas 2026 and Happy New Year 2027 greeting card featuring a snowy winter landscape.' },
-    { author: 'Pinterest', kind: 'image', id: '716142778297410654', embed: 'https://assets.pinterest.com/ext/embed.html?id=716142778297410654', text: 'Fairy Tree Stump House at Dusk.' },
-    { author: 'Pinterest', kind: 'image', id: '1120551951071451440', embed: 'https://assets.pinterest.com/ext/embed.html?id=1120551951071451440', text: 'A couple of sheep standing next to each other under an umbrella.' }
+  { site: "threads.com", label: "Threads", css: { bg: 'rgb(255,255,255)', text: 'rgb(0,0,0)', accent: 'rgb(0,0,0)', sampled: false }, posts: [
+    { author: "@ipekliogulcan", handle: "ipekliogulcan", kind: "video", embed: "https://www.threads.com/@ipekliogulcan/post/DhRuu6NEQzl/embed", url: "https://www.threads.com/@ipekliogulcan/post/DhRuu6NEQzl", text: "NEMRUT: a stone giant the size of a mountain, and two hunters bound by a single chain. Climb it or get crushed." },
+    { author: "@your_taya_", handle: "your_taya_", kind: "image", embed: "https://www.threads.com/@your_taya_/post/DhQhM_wkaMT/embed", url: "https://www.threads.com/@your_taya_/post/DhQhM_wkaMT", text: "и приходится выбирать: либо консистентность модели в банане, либо сохранение обработки в seedream" },
+    { author: "@tristero_service", handle: "tristero_service", kind: "image", embed: "https://www.threads.com/@tristero_service/post/DhQyzUrmMSs/embed", url: "https://www.threads.com/@tristero_service/post/DhQyzUrmMSs", text: "Тут есть все: кадр из места, куда не стоит забираться, какие-то самолеты, бомбящие объекты в Арктике…" }
+  ]},
+  { site: "techcrunch.com", label: "TechCrunch", css: { bg: 'rgb(255,255,255)', text: 'rgb(20,20,20)', accent: '#0a8f08', sampled: false }, posts: [
+    { author: "TechCrunch", kind: "image", img: "https://techcrunch.com/wp-content/uploads/2026/12/00_08_NYC_Subway_TwoSheet_Walking_Silhouett.webp", url: "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/", title: "Friend’s AI pendant now does errands — for a whopping $999 a month", text: "Friend’s AI pendant now does errands — for a whopping $999 a month. The AI companion is adding web browsing and shopping capabilities, as the startup shifts to a premium subscription model." },
+    { author: "TechCrunch", kind: "image", img: "https://techcrunch.com/wp-content/uploads/2026/10/GettyImages-1404749040.jpg", url: "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/", title: "AI agents are asking questions about their consciousness", text: "AI agents are asking questions about their consciousness. AI agents are ultimately made up of math and do not have feelings — but it sure is unsettling when they try to persuade us otherwise." },
+    { author: "TechCrunch", kind: "image", img: "https://techcrunch.com/wp-content/uploads/2026/12/Screenshot-2026-12-22-at-11.45.42-AM.png", url: "https://techcrunch.com/2026/12/22/spacex-recovered-starship-and-its-booster-together-for-the-first-time/", title: "SpaceX recovered Starship and its booster together for the first time", text: "SpaceX recovered Starship and its booster together for the first time. SpaceX's 16th flight test of the Starship rocket saw the company recover both the heavy booster and the spacecraft itself for the first time." },
+    { author: "TechCrunch", kind: "image", img: "https://techcrunch.com/wp-content/uploads/2024/12/Image-1.jpg", url: "https://techcrunch.com/2026/12/22/uber-and-weride-expand-self-driving-vehicle-partnership-to-london/", title: "Uber and WeRide expand self-driving vehicle partnership to London", text: "Uber and WeRide expand self-driving vehicle partnership to London. WeRide is expected to bring its GXR autonomous vehicles to London in the coming weeks." },
+    { author: "TechCrunch", kind: "image", img: "https://techcrunch.com/wp-content/uploads/2026/05/Scott-wu-headshot-e1780070238342.png", url: "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/", title: "Cognition brings its AI coding agent Devin to iPhone and iPad", text: "Cognition brings its AI coding agent Devin to iPhone and iPad. Developers can now delegate coding tasks, review pull requests, and merge code without having to sit down at their computers." }
   ]}
 ];
+window.CSS_KNOWN = { 'linkedin.com': { bg: 'rgb(244,242,238)', text: 'rgb(25,25,25)', accent: '#0a66c2', sampled: false }, 'pinterest.com': { bg: 'rgb(255,255,255)', text: 'rgb(17,17,17)', accent: '#e60023', sampled: false } };
 window.PASTED_DEFAULT = ['https://ru.wikipedia.org/wiki/Three.js', 'https://threejs.org/'];

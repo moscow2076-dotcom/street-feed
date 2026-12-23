@@ -321,8 +321,8 @@ function wallDom(post, site, th) {
   const au = document.createElement('div'); au.className = 'au'; au.textContent = post.author;
   head.appendChild(pill); head.appendChild(au);
   const body = document.createElement('div'); body.className = 'body'; const e = embedOf(site.site, post);
-  if (e.img) { const im = document.createElement('img'); im.src = e.img; im.alt = post.text; body.appendChild(im); const tx = document.createElement('div'); tx.className = 'tx'; tx.textContent = post.text; head.appendChild(tx); }
-  else if (e.src) { const tx = document.createElement('div'); tx.className = 'tx'; tx.textContent = post.text; head.appendChild(tx); const fr = document.createElement('iframe'); fr.setAttribute('data-src', e.src); fr.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture'); fr.setAttribute('allowfullscreen', ''); fr.setAttribute('loading', 'lazy'); if (!/youtube|video\.php/.test(e.src)) fr.className = 'long'; const un = document.createElement('div'); un.className = 'under'; un.textContent = post.text; body.appendChild(un); body.appendChild(fr); }
+  if (e.img) { const im = document.createElement('img'); im.src = e.img; im.alt = post.text; im.style.cursor = 'pointer'; im.title = 'Открыть оригинал'; im.addEventListener('click', function () { window.open(originalOf(site.site, post), '_blank', 'noopener'); }); body.appendChild(im); const tx = document.createElement('div'); tx.className = 'tx news'; tx.textContent = post.text; head.appendChild(tx); }
+  else if (e.src) { const tx = document.createElement('div'); tx.className = 'tx'; tx.textContent = post.text; head.appendChild(tx); const fr = document.createElement('iframe'); fr.setAttribute('data-src', e.src); fr.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture'); fr.setAttribute('allowfullscreen', ''); fr.setAttribute('loading', 'lazy'); const un = document.createElement('div'); un.className = 'under'; un.textContent = post.text; body.appendChild(un); body.appendChild(fr); }
   else { const big = document.createElement('div'); big.className = 'big'; big.textContent = post.text + ' — Живой пост встроить нельзя: у него нет открытой ссылки. Оригинал откроется по клавише E.'; body.appendChild(big); }
   el.appendChild(head); el.appendChild(body); return el;
 }
@@ -524,7 +524,7 @@ flushVox();
 
 // ---------- свои ссылки: хранятся в браузере или приходят в адресе страницы ----------
 function hostKey(u) { let h = u.hostname.replace(/^(www|m|mobile)\./, ''); if (h === 'twitter.com') h = 'x.com'; if (h === 'youtu.be') h = 'youtube.com'; if (h === 'fb.com' || h === 'fb.watch') h = 'facebook.com'; return h; }
-function knownCss(h) { const f = window.FEED.filter(function (q) { return q.site === h; })[0]; return f ? f.css : null; }
+function knownCss(h) { const f = window.FEED.filter(function (q) { return q.site === h; })[0]; return f ? f.css : ((window.CSS_KNOWN || {})[h] || null); }
 function b64e(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
 function b64d(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return decodeURIComponent(escape(atob(s))); }
 function cleanLinks(arr) { const seen = {}, out = []; (arr || []).forEach(function (l) { l = String(l).trim(); if (!l) return; if (!/^https?:\/\//i.test(l)) l = 'https://' + l; try { new URL(l); } catch (e) { return; } if (seen[l] || out.length >= 60) return; seen[l] = 1; out.push(l); }); return out; }
