@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Лента как улица — сканер лент",
+  "version": "0.1.0",
+  "description": "По кнопке на странице прототипа открывает ваши соцсети в фоновых вкладках, берёт верхние посты ленты и передаёт их странице. Ничего не отправляет на серверы.",
+  "permissions": ["tabs", "scripting"],
+  "host_permissions": [
+    "https://x.com/*",
+    "https://www.instagram.com/*",
+    "https://www.facebook.com/*",
+    "https://www.linkedin.com/*",
+    "https://www.pinterest.com/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://feltfox.postnovo.ai/feed-street/*", "http://localhost/*", "http://127.0.0.1/*"],
+      "js": ["bridge.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
