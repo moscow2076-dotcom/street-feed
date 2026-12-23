@@ -25,6 +25,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a0b1e;font-family:-a
 #mode{left:16px;top:104px;pointer-events:auto;display:flex;gap:6px}
 #mode button{background:#2a2a4a;color:#fff}
 #mode button.on{background:#ff6b4a;color:#12122a}
+#collect{background:#ffd76a!important;color:#12122a!important;font-weight:700}
 #openmine{background:#2a2a4a!important;color:#fff!important}
 #mine{right:16px;top:76px;width:440px;pointer-events:auto;display:none;z-index:30}
 #mine b{font-size:18px}
@@ -33,17 +34,25 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a0b1e;font-family:-a
 #mine label{display:block;margin:8px 0;font-size:14px}
 #mine .row{display:flex;flex-wrap:wrap;gap:8px}
 #mine button.sec{background:#2a2a4a;color:#fff}
+#bm{display:inline-block;padding:8px 14px;border-radius:8px;background:#ffd76a;color:#12122a;font-weight:700;text-decoration:none;cursor:grab}
+#mine{max-height:calc(100vh - 100px);overflow:auto}
 #mine hr{border:0;border-top:1px solid rgba(255,255,255,.2);margin:12px 0}
 #mine button:disabled{background:#3a3a4a;color:#aaa;cursor:default}
 #toast{left:50%;top:16px;transform:translateX(-50%);display:none;max-width:520px;font-weight:600;z-index:40}
+#cta{left:50%;bottom:16px;transform:translateX(-50%);max-width:560px;display:none;pointer-events:auto;z-index:35;font-size:14px}
+#cta a{color:#ffd76a;font-weight:600}
+#cta button{margin-left:8px;padding:4px 10px;border-radius:6px;border:0;background:#2a2a4a;color:#fff;cursor:pointer}
 #err{left:16px;top:120px;color:#ff8080;white-space:pre-wrap;max-width:600px}
 .wall{width:500px;height:600px;box-sizing:border-box;overflow:hidden;border-radius:6px;pointer-events:auto;display:flex;flex-direction:column}
 .wall .head{padding:10px 14px;flex:none}
 .wall .pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:99px;color:#fff}
 .wall .au{font-size:17px;font-weight:700;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wall .tx{font-size:13px;line-height:1.35;margin-top:3px;max-height:54px;overflow:hidden}
-.wall .body{flex:1;min-height:0;position:relative;background:rgba(0,0,0,.04)}
-.wall iframe{width:100%;height:100%;border:0;background:#fff}
+.wall .body{flex:1;min-height:0;position:relative;background:rgba(0,0,0,.04);overflow-y:auto;overscroll-behavior:contain}
+.wall iframe.long{height:1150px}
+.wall .under{position:absolute;left:0;right:0;top:0;padding:22px;font-size:26px;line-height:1.35;z-index:0}
+.wall iframe{position:relative;z-index:1}
+.wall iframe{width:100%;height:100%;border:0;background:transparent;display:block}
 .wall img{width:100%;height:100%;object-fit:contain;display:block}
 .wall .big{padding:22px;font-size:30px;line-height:1.35}
 </style>
@@ -55,13 +64,18 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a0b1e;font-family:-a
   <button data-m="0" class="on">Пешком</button><button data-m="1">Велосипед</button><button data-m="2">Мотоцикл</button>
 </div>
 <div id="paste" class="hud panel">
+  <button id="collect">★ Собрать свою улицу</button>
   <input id="url" placeholder="Вставь ссылку на пост или страницу">
   <button id="add">Добавить место</button>
   <button id="openmine">Моя улица</button>
 </div>
 <div id="mine" class="hud panel">
+  <b>Моя лента без установки</b>
+  <div class="hint">1. Перетащи кнопку ниже на панель закладок браузера. 2. Открой свою ленту в Facebook, Instagram, X, LinkedIn или Pinterest. 3. Нажми закладку — откроется улица с твоими постами. Для каждой сети — один щелчок.</div>
+  <div class="row"><a id="bm" href="#">★ Собрать мою ленту</a></div>
+  <hr>
   <b>Моя улица</b>
-  <div class="hint">Вставь ссылки на посты и страницы — по одной в строке, до 60. Каждый сайт станет своим кварталом. Ссылки хранятся только в этом браузере.</div>
+  <div class="hint">Вставь ссылки на посты и страницы — по одной в строке, до 60. Каждый сайт станет своим кварталом. Ссылки и посты из твоих лент хранятся только в этом браузере.</div>
   <textarea id="links" spellcheck="false" placeholder="https://x.com/…/status/…&#10;https://www.instagram.com/p/…/&#10;https://www.youtube.com/watch?v=…"></textarea>
   <label><input type="checkbox" id="demo"> показывать улицу-пример</label>
   <div class="row"><button id="buildmine">Построить</button><button id="sharemine" class="sec">Скопировать ссылку на мою улицу</button><button id="clearmine" class="sec">Очистить</button></div>
@@ -70,11 +84,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a0b1e;font-family:-a
   <b>Мои ленты автоматически</b>
   <div id="scanhint" class="hint">Нужно расширение для Chrome из папки extension репозитория: сама страница читать твои соцсети не может.</div>
   <div class="row"><button id="scan" disabled>Расширение не найдено</button></div>
-  <label><input type="checkbox" id="autoscan"> сканировать при каждом открытии</label>
+  <label><input type="checkbox" id="autoscan" checked> сканировать при каждом открытии</label>
 </div>
 <div id="help" class="hud panel">
   <kbd>W</kbd><kbd>S</kbd><kbd>A</kbd><kbd>D</kbd> идти · <kbd>←</kbd><kbd>→</kbd> или мышь с зажатой кнопкой — смотреть · <kbd>1</kbd>–<kbd>9</kbd> перейти в квартал<br>
-  Пост на стене живой: его можно листать и включать. Если клавиши перестали работать — щёлкни по улице.<br>
+  Пост на стене живой: колесо мыши или Q / X листают его, щелчок по видео включает его прямо на стене. Если клавиши перестали работать — щёлкни по улице.<br>
   Человечки — демонстрационные фигуры, сети между людьми пока нет.
 </div>
 <div id="post" class="hud panel">
@@ -83,6 +97,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a0b1e;font-family:-a
   <div class="door"></div>
 </div>
 <div id="toast" class="hud panel"></div>
+<div id="cta" class="hud panel">Это улица-пример из чужой ленты. Чтобы она собралась из <b>твоих</b> Facebook, Instagram, X, LinkedIn и Pinterest, нажми «Моя улица»: там закладка, которая приносит твою ленту одним щелчком, без установки. <button id="ctax">Понятно</button></div>
 <div id="err" class="hud"></div>
 <script>window.__err=[];window.addEventListener('error',function(e){window.__err.push(e.message+' @'+(e.filename||'').split('/').pop()+':'+e.lineno);document.getElementById('err').textContent=window.__err.join('\n')});</script>
 <script src="three.min.js"></script>
