@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Лента как улица — прототип</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0a0b1e;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+#gl{position:absolute;inset:0;display:block}
+.hud{position:absolute;z-index:20;color:#fff;font-size:14px;line-height:1.4;pointer-events:none}
+.panel{background:rgba(12,12,28,.78);border-radius:12px;padding:12px 16px;backdrop-filter:blur(6px)}
+#where{left:16px;top:16px;max-width:420px;min-height:52px}
+#where b{font-size:20px;display:block}
+#where .why{opacity:.8;font-size:13px}
+#help{left:16px;bottom:16px;font-size:13px;max-width:520px}
+#help kbd,#post kbd{background:#fff;color:#111;border-radius:4px;padding:1px 6px;font:600 12px/1.4 inherit;margin-right:2px}
+#post{left:16px;bottom:16px;width:340px;display:none}
+#post .site{font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+#post .author{font-size:18px;font-weight:700;margin:2px 0 6px}
+#post .text{opacity:.9;margin-bottom:8px}
+#post .door{color:#ffd76a;font-weight:600;margin-top:6px;display:none}
+#paste{right:16px;top:16px;pointer-events:auto;display:flex;gap:8px;align-items:center}
+#paste input{width:230px;padding:8px 10px;border-radius:8px;border:0;font-size:14px}
+#paste button,#mode button,#mine button{padding:8px 12px;border-radius:8px;border:0;font-size:14px;font-weight:600;background:#ff6b4a;color:#12122a;cursor:pointer}
+#mode{left:16px;top:104px;pointer-events:auto;display:flex;gap:6px}
+#mode button{background:#2a2a4a;color:#fff}
+#mode button.on{background:#ff6b4a;color:#12122a}
+#openmine{background:#2a2a4a!important;color:#fff!important}
+#mine{right:16px;top:76px;width:440px;pointer-events:auto;display:none;z-index:30}
+#mine b{font-size:18px}
+#mine .hint{font-size:13px;opacity:.85;margin:6px 0;word-break:break-all}
+#mine textarea{width:100%;height:170px;box-sizing:border-box;border-radius:8px;border:0;padding:8px 10px;font:13px/1.4 ui-monospace,Menlo,monospace;resize:vertical}
+#mine label{display:block;margin:8px 0;font-size:14px}
+#mine .row{display:flex;flex-wrap:wrap;gap:8px}
+#mine button.sec{background:#2a2a4a;color:#fff}
+#mine hr{border:0;border-top:1px solid rgba(255,255,255,.2);margin:12px 0}
+#mine button:disabled{background:#3a3a4a;color:#aaa;cursor:default}
+#toast{left:50%;top:16px;transform:translateX(-50%);display:none;max-width:520px;font-weight:600;z-index:40}
+#err{left:16px;top:120px;color:#ff8080;white-space:pre-wrap;max-width:600px}
+.wall{width:500px;height:600px;box-sizing:border-box;overflow:hidden;border-radius:6px;pointer-events:auto;display:flex;flex-direction:column}
+.wall .head{padding:10px 14px;flex:none}
+.wall .pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:99px;color:#fff}
+.wall .au{font-size:17px;font-weight:700;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wall .tx{font-size:13px;line-height:1.35;margin-top:3px;max-height:54px;overflow:hidden}
+.wall .body{flex:1;min-height:0;position:relative;background:rgba(0,0,0,.04)}
+.wall iframe{width:100%;height:100%;border:0;background:#fff}
+.wall img{width:100%;height:100%;object-fit:contain;display:block}
+.wall .big{padding:22px;font-size:30px;line-height:1.35}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="where" class="hud panel"></div>
+<div id="mode" class="hud">
+  <button data-m="0" class="on">Пешком</button><button data-m="1">Велосипед</button><button data-m="2">Мотоцикл</button>
+</div>
+<div id="paste" class="hud panel">
+  <input id="url" placeholder="Вставь ссылку на пост или страницу">
+  <button id="add">Добавить место</button>
+  <button id="openmine">Моя улица</button>
+</div>
+<div id="mine" class="hud panel">
+  <b>Моя улица</b>
+  <div class="hint">Вставь ссылки на посты и страницы — по одной в строке, до 60. Каждый сайт станет своим кварталом. Ссылки хранятся только в этом браузере.</div>
+  <textarea id="links" spellcheck="false" placeholder="https://x.com/…/status/…&#10;https://www.instagram.com/p/…/&#10;https://www.youtube.com/watch?v=…"></textarea>
+  <label><input type="checkbox" id="demo"> показывать улицу-пример</label>
+  <div class="row"><button id="buildmine">Построить</button><button id="sharemine" class="sec">Скопировать ссылку на мою улицу</button><button id="clearmine" class="sec">Очистить</button></div>
+  <div id="minemsg" class="hint"></div>
+  <hr>
+  <b>Мои ленты автоматически</b>
+  <div id="scanhint" class="hint">Нужно расширение для Chrome из папки extension репозитория: сама страница читать твои соцсети не может.</div>
+  <div class="row"><button id="scan" disabled>Расширение не найдено</button></div>
+  <label><input type="checkbox" id="autoscan"> сканировать при каждом открытии</label>
+</div>
+<div id="help" class="hud panel">
+  <kbd>W</kbd><kbd>S</kbd><kbd>A</kbd><kbd>D</kbd> идти · <kbd>←</kbd><kbd>→</kbd> или мышь с зажатой кнопкой — смотреть · <kbd>1</kbd>–<kbd>9</kbd> перейти в квартал<br>
+  Пост на стене живой: его можно листать и включать. Если клавиши перестали работать — щёлкни по улице.<br>
+  Человечки — демонстрационные фигуры, сети между людьми пока нет.
+</div>
+<div id="post" class="hud panel">
+  <div class="site"></div><div class="author"></div><div class="text"></div>
+  <div><kbd>E</kbd> открыть оригинал · <kbd>R</kbd> прочитать вслух · <kbd>T</kbd> коротко</div>
+  <div class="door"></div>
+</div>
+<div id="toast" class="hud panel"></div>
+<div id="err" class="hud"></div>
+<script>window.__err=[];window.addEventListener('error',function(e){window.__err.push(e.message+' @'+(e.filename||'').split('/').pop()+':'+e.lineno);document.getElementById('err').textContent=window.__err.join('\n')});</script>
+<script src="three.min.js"></script>
+<script src="css3d.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
