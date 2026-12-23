@@ -342,7 +342,8 @@ function fillVenue(ven, post, th, r) {
 }
 function build() {
   const all = []; let x = 0;
-  if (USER.demo) window.FEED.forEach(function (f) { all.push({ site: f, posts: f.posts }); });
+  const FIRST = ['moscow', 'shibuya', 'paris', 'nyc', 'italy', 'provence'];
+  if (USER.demo) window.FEED.map(function (f, i) { return { f: f, i: i, k: FIRST.indexOf(dimension(f.site, f.css).style) }; }).sort(function (p, q) { return p.k - q.k || p.i - q.i; }).forEach(function (q) { all.push({ site: q.f, posts: q.f.posts }); });
   const groups = {}, orderG = [];
   USER.links.forEach(function (l) { const p = postFromUrl(l); if (!p) return; if (!groups[p.host]) { groups[p.host] = []; orderG.push(p.host); } groups[p.host].push(p); });
   orderG.forEach(function (h) { all.push({ site: { site: h, label: h, css: knownCss(h) }, posts: groups[h], user: true }); });
