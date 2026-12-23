@@ -34,11 +34,20 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a0b1e;font-family:-a
 #mine label{display:block;margin:8px 0;font-size:14px}
 #mine .row{display:flex;flex-wrap:wrap;gap:8px}
 #mine button.sec{background:#2a2a4a;color:#fff}
-#bm{display:inline-block;padding:8px 14px;border-radius:8px;background:#ffd76a;color:#12122a;font-weight:700;text-decoration:none;cursor:grab}
 #mine{max-height:calc(100vh - 100px);overflow:auto}
 #mine hr{border:0;border-top:1px solid rgba(255,255,255,.2);margin:12px 0}
 #mine button:disabled{background:#3a3a4a;color:#aaa;cursor:default}
 #toast{left:50%;top:16px;transform:translateX(-50%);display:none;max-width:520px;font-weight:600;z-index:40}
+#collectbox{left:50%;top:50%;transform:translate(-50%,-50%);width:520px;max-width:92vw;display:none;pointer-events:auto;z-index:40;font-size:15px;line-height:1.5}
+#collectbox ol{margin:10px 0 12px 20px;padding:0}
+#collectbox li{margin:6px 0}
+#collectbox a{color:#ffd76a;font-weight:600}
+#collectbox kbd{background:#2a2a4a;border-radius:5px;padding:1px 7px;font-family:inherit}
+#collectbox .dim{opacity:.6;font-size:12px}
+#collectbox button{padding:9px 16px;border-radius:8px;border:0;cursor:pointer;font-weight:700}
+#cbpaste{background:#ffd76a;color:#12122a}
+#cbx{background:#2a2a4a;color:#fff}
+#cbmsg{margin:10px 0 6px;min-height:20px;color:#9fe8a8}
 #cta{left:50%;bottom:16px;transform:translateX(-50%);max-width:560px;display:none;pointer-events:auto;z-index:35;font-size:14px}
 #cta a{color:#ffd76a;font-weight:600}
 #cta button{margin-left:8px;padding:4px 10px;border-radius:6px;border:0;background:#2a2a4a;color:#fff;cursor:pointer}
@@ -70,10 +79,6 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a0b1e;font-family:-a
   <button id="openmine">Моя улица</button>
 </div>
 <div id="mine" class="hud panel">
-  <b>Моя лента без установки</b>
-  <div class="hint">1. Перетащи кнопку ниже на панель закладок браузера. 2. Открой свою ленту в Facebook, Instagram, X, LinkedIn или Pinterest. 3. Нажми закладку — откроется улица с твоими постами. Для каждой сети — один щелчок.</div>
-  <div class="row"><a id="bm" href="#">★ Собрать мою ленту</a></div>
-  <hr>
   <b>Моя улица</b>
   <div class="hint">Вставь ссылки на посты и страницы — по одной в строке, до 60. Каждый сайт станет своим кварталом. Ссылки и посты из твоих лент хранятся только в этом браузере.</div>
   <textarea id="links" spellcheck="false" placeholder="https://x.com/…/status/…&#10;https://www.instagram.com/p/…/&#10;https://www.youtube.com/watch?v=…"></textarea>
@@ -97,7 +102,18 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a0b1e;font-family:-a
   <div class="door"></div>
 </div>
 <div id="toast" class="hud panel"></div>
-<div id="cta" class="hud panel">Это улица-пример из чужой ленты. Чтобы она собралась из <b>твоих</b> Facebook, Instagram, X, LinkedIn и Pinterest, нажми «Моя улица»: там закладка, которая приносит твою ленту одним щелчком, без установки. <button id="ctax">Понятно</button></div>
+<div id="collectbox" class="hud panel">
+  <b>Собрать свою улицу</b>
+  <ol>
+    <li>Открой свою ленту: <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a> · <a href="https://x.com/home" target="_blank" rel="noopener">X</a> · <a href="https://www.linkedin.com/feed/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.pinterest.com/" target="_blank" rel="noopener">Pinterest</a></li>
+    <li>На странице ленты нажми <kbd>⌘A</kbd>, потом <kbd>⌘C</kbd> <span class="dim">(в Windows Ctrl+A, Ctrl+C)</span></li>
+    <li>Вернись сюда и нажми кнопку</li>
+  </ol>
+  <div class="row"><button id="cbpaste">Вставить мою ленту</button> <button id="cbx">Закрыть</button></div>
+  <div id="cbmsg"></div>
+  <div class="dim">Скопированное разбирается в твоём браузере и никуда не отправляется.</div>
+</div>
+<div id="cta" class="hud panel">Это улица-пример из чужой ленты. Нажми «★ Собрать свою улицу» вверху справа — она соберётся из <b>твоих</b> лент. <button id="ctax">Понятно</button></div>
 <div id="err" class="hud"></div>
 <script>window.__err=[];window.addEventListener('error',function(e){window.__err.push(e.message+' @'+(e.filename||'').split('/').pop()+':'+e.lineno);document.getElementById('err').textContent=window.__err.join('\n')});</script>
 <script src="three.min.js"></script>

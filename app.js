@@ -371,7 +371,7 @@ function vehicle(kind, r) {
   g.children.forEach(function (m) { m.castShadow = true; }); scene.add(g); return g;
 }
 function traffic(style, x0, len, r) {
-  const set = { nyc: ['taxi', 'taxi', 'taxi', 'car'], shibuya: ['kei', 'kei', 'taxi'], paris: ['car', 'scooter'], moscow: ['tram'], italy: ['scooter', 'scooter', 'scooter'], provence: ['scooter'] }[style] || [];
+  const set = { nyc: ['taxi', 'taxi'], shibuya: ['kei'], paris: ['scooter'], italy: ['scooter'] }[style] || [];
   set.forEach(function (kind, i) { const g = vehicle(kind, r), dir = i % 2 ? -1 : 1; movers.push({ g: g, x0: x0 + 6, x1: x0 + len - 6, dir: dir, sp: kind === 'tram' ? 3 : kind === 'scooter' ? 6.5 : 5 + r() * 2 }); g.position.set(x0 + 6 + r() * (len - 12), 0, dir * 1.0); g.rotation.y = dir > 0 ? 0 : Math.PI; });
 }
 
@@ -405,7 +405,7 @@ function decorate(style, x0, len, r) {
     if (style === 'moscow') { if (k % 3 === 0) tree(x, z, 'fir'); else if (k % 3 === 1) lamp(x, z, style); else v(x, 0, z + s * 1.6, 1.6, 0.5 + r() * 0.4, 1.2, '#f2f5fa'); }
     if (style === 'provence') { if (k % 3 === 0) tree(x, z, 'olive'); else if (k % 3 === 1) { for (let i = -1; i <= 1; i++) { v(x + i * 0.8, 0, z, 0.6, 0.35, 0.6, '#5f7d3a'); v(x + i * 0.8, 0.35, z, 0.5, 0.45, 0.5, '#8f7fd0'); } } else bench(x, z, '#6f9fc4'); }
   }
-  for (let x = x0 + 9; x < x0 + len - 6; x += 17) {
+  for (let x = x0 + 12; x < x0 + len - 6; x += 38) {
     const z = (Math.round(x) % 2 ? 1 : -1) * 2.9;
     if (style === 'shibuya') car(x, z, pick(r, ['#f4f4f4', '#d0d4dc', '#2a2a2a']), '#9fd0e0');
     if (style === 'nyc') car(x, z, '#f2c200', '#2a2a2a', 'taxi');
@@ -542,21 +542,36 @@ function ingestHash() {
   try { const o = JSON.parse(b64d(location.hash.slice(3))); if (LABELS[o.s]) { const p = cleanPosts(o.s, o.p); if (p.length) { saveScan(o.s, o.c, p); sessionStorage.setItem('feedstreet.note', 'Добавлена твоя лента ' + LABELS[o.s] + ': постов — ' + p.length); } } } catch (e) {}
   history.replaceState(null, '', location.pathname);
 }
-// закладка «Собрать мою ленту»: выполняется на странице соцсети по щелчку самого человека
-function bmFn(base) {
-  var h = location.hostname.replace(/^www\./, ''), site = /(^|\.)x\.com$|twitter\.com$/.test(h) ? 'x.com' : /instagram\.com$/.test(h) ? 'instagram.com' : /facebook\.com$/.test(h) ? 'facebook.com' : /linkedin\.com$/.test(h) ? 'linkedin.com' : /pinterest\./.test(h) ? 'pinterest.com' : '';
-  if (!site) { alert('Открой ленту X, Instagram, Facebook, LinkedIn или Pinterest и нажми закладку там.'); return; }
-  var cl = function (s) { return (s || '').replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim(); }, P = [], seen = {}, A = function (q) { return Array.prototype.slice.call(document.querySelectorAll(q)); };
-  var push = function (p) { var k = p.path || p.id || p.text; if (!k || seen[k] || P.length >= 8) return; seen[k] = 1; p.text = (p.text || '').slice(0, 220); P.push(p); };
-  var lines = function (a) { return a.innerText.split('\n').map(function (s) { return s.trim(); }).filter(Boolean); };
-  if (site === 'x.com') A('article').forEach(function (a) { var l = lines(a); if (l.slice(0, 6).some(function (s) { return /^(Ad|Promoted|Реклама)$/.test(s); })) return; var t = Array.prototype.slice.call(a.querySelectorAll('div[lang],span[lang]')).sort(function (x, y) { return y.innerText.length - x.innerText.length; })[0]; var path = Array.prototype.slice.call(a.querySelectorAll('a[href*="/status/"]')).map(function (x) { return x.pathname; }).filter(function (q) { return /status\/\d+$/.test(q); })[0]; if (!path) return; push({ author: cl(l[0]), handle: path.split('/')[1], id: path.split('/').pop(), path: path, text: cl(t ? t.innerText : ''), kind: a.querySelector('video') ? 'video' : a.querySelector('img[src*="twimg.com/media"]') ? 'image' : 'text' }); });
-  if (site === 'instagram.com') A('article').forEach(function (a) { if (/Sponsored|Реклама/.test(a.innerText.slice(0, 200))) return; var m = Array.prototype.slice.call(a.querySelectorAll('a[href*="/p/"],a[href*="/reel/"]')).map(function (x) { return x.pathname.match(/\/(p|reel)\/([\w-]+)/); }).filter(Boolean)[0]; if (!m) return; var l = lines(a), cap = Array.prototype.slice.call(a.querySelectorAll('span,h1')).map(function (e) { return e.innerText || ''; }).filter(function (t) { return t.length > 40; }).sort(function (x, y) { return y.length - x.length; })[0] || ''; push({ author: cl(l[0]), handle: cl(l[0]).replace(/[^\w.]/g, ''), path: '/p/' + m[2] + '/', text: cl(cap) || 'Публикация ' + cl(l[0]), kind: a.querySelector('video') ? 'video' : 'image' }); });
-  if (site === 'facebook.com') A('[aria-posinset],div[role="article"]').forEach(function (a) { if (a.parentElement && a.parentElement.closest('[aria-posinset],div[role="article"]')) return; if (/Sponsored|Реклама|Suggested for you|Рекомендации|Reels|Люди, которых/.test(a.innerText.slice(0, 250))) return; var m = a.querySelector('[data-ad-preview="message"],[data-ad-comet-preview="message"],[data-ad-rendering-role="story_message"]'), au = a.querySelector('h2,h3,h4'); var path = Array.prototype.slice.call(a.querySelectorAll('a[href]')).map(function (x) { try { return new URL(x.href); } catch (e) { return null; } }).filter(function (u) { return u && /facebook\.com$/.test(u.hostname); }).map(function (u) { return u.pathname; }).filter(function (q) { return /\/posts\/|\/videos\/\d|\/reel\/\d|\/groups\/[^/]+\/(posts|permalink)\//.test(q); })[0] || ''; var text = cl(m ? m.innerText : ''); if (!text && !path) return; push({ author: cl(au ? au.innerText : '').replace(/Аккаунты со значком.*|· Подписаться|· Follow|Verified account/g, '').trim(), path: path, text: text || 'Публикация', kind: a.querySelector('video') ? 'video' : a.querySelector('img[src*="scontent"]') ? 'image' : 'text' }); });
-  if (site === 'linkedin.com') A('[role="listitem"]').forEach(function (a) { var t = a.querySelector('[data-testid="expandable-text-box"]'); if (!t) return; var l = lines(a); if (l.slice(0, 8).some(function (s) { return /^(Promoted|Продвигается|Реклама)/.test(s); })) return; push({ author: cl(l.filter(function (s) { return s.length > 2 && !/^(Feed post|Публикация|Suggested|Рекомендуем)/i.test(s); })[0] || ''), path: '', text: cl(t.innerText), kind: a.querySelector('video') ? 'video' : 'text' }); });
-  if (site === 'pinterest.com') A('a[href^="/pin/"]').forEach(function (a) { var m = a.pathname.match(/^\/pin\/(\d+)\/?$/), img = a.querySelector('img'); if (!m || !img) return; push({ author: 'Pinterest', id: m[1], text: cl(img.alt || a.getAttribute('aria-label')).replace(/^This (may contain|contains)( an image of)?:\s*/i, '') || 'Пин', kind: 'image' }); });
-  if (!P.length) { alert('Посты не найдены. Открой главную ленту, прокрути немного и нажми закладку ещё раз.'); return; }
-  var cs = getComputedStyle(document.body), j = JSON.stringify({ s: site, c: { bg: cs.backgroundColor, text: cs.color }, p: P });
-  var u = base + '#f=' + btoa(unescape(encodeURIComponent(j))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), w = window.open(u, '_blank'); if (!w) location.href = u;
+// лента из буфера обмена: человек сам копирует страницу своей ленты и вставляет сюда
+function parseFeed(html, hint) {
+  const doc = new DOMParser().parseFromString(html, 'text/html'), A = function (q, root) { return Array.prototype.slice.call((root || doc).querySelectorAll(q)); }, cl = function (s) { return (s || '').replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim(); };
+  const siteOf = function (h) { h = h.replace(/^www\./, ''); return /(^|\.)(x|twitter)\.com$/.test(h) ? 'x.com' : /instagram\.com$/.test(h) ? 'instagram.com' : /facebook\.com$/.test(h) ? 'facebook.com' : /linkedin\.com$/.test(h) ? 'linkedin.com' : /pinterest\./.test(h) ? 'pinterest.com' : ''; };
+  const links = A('a[href]').map(function (a) { try { return { a: a, u: new URL(a.getAttribute('href'), 'https://' + (hint || 'invalid.invalid')) }; } catch (e) { return null; } }).filter(Boolean), cnt = {};
+  links.forEach(function (l) { const s = siteOf(l.u.hostname); if (s) cnt[s] = (cnt[s] || 0) + 1; });
+  const site = Object.keys(cnt).sort(function (p, q) { return cnt[q] - cnt[p]; })[0] || ''; if (!site) return { site: '', posts: [] };
+  const keyOf = function (u) { if (siteOf(u.hostname) !== site) return ''; const p = u.pathname; let m;
+    if (site === 'x.com') return (m = p.match(/^\/(\w+)\/status\/(\d+)/)) ? '/' + m[1] + '/status/' + m[2] : '';
+    if (site === 'instagram.com') return (m = p.match(/\/(p|reel)\/([\w-]+)/)) ? '/p/' + m[2] + '/' : '';
+    if (site === 'pinterest.com') return (m = p.match(/^\/pin\/(\d+)/)) ? '/pin/' + m[1] + '/' : '';
+    if (site === 'facebook.com') return /\/posts\/[\w]|\/videos\/\d|\/reel\/\d|\/groups\/[^/]+\/(posts|permalink)\/\d/.test(p) ? p : '';
+    return ''; };
+  links.forEach(function (l) { l.k = keyOf(l.u); if (l.k) l.a.setAttribute('data-k', l.k); });
+  const nk = function (el) { const s = {}; A('a[data-k]', el).forEach(function (a) { s[a.getAttribute('data-k')] = 1; }); return Object.keys(s).length; };
+  const longest = function (el, q) { let best = ''; if (q) A(q, el).forEach(function (e) { const t = cl(e.textContent); if (t.length > best.length) best = t; }); if (best) return best; const w = doc.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const t = cl(n.nodeValue); if (t.length > best.length) best = t; } return best; };
+  const first = function (el) { const w = doc.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const t = cl(n.nodeValue); if (t.length > 1 && !/^(Feed post|Публикация|Suggested|Рекомендуем|Follow|Подписаться|·|\d+:\d+)$/i.test(t)) return t; } return ''; };
+  const TQ = '[lang],[data-ad-preview="message"],[data-ad-comet-preview="message"],[data-ad-rendering-role="story_message"],[data-testid="expandable-text-box"]', AD = /Sponsored|Promoted|Реклама|Продвигается/;
+  const P = [], seen = {}, used = [], UNIT = 'article,[role="article"],[role="listitem"],[aria-posinset]';
+  links.forEach(function (l) { if (!l.k || seen[l.k] || P.length >= 10) return; seen[l.k] = 1; let el = l.a; while (el.parentElement && el.parentElement !== doc.body && !el.matches(UNIT) && nk(el.parentElement) <= 1) el = el.parentElement; used.push(el);
+    const head = cl(el.textContent).slice(0, 250); if (AD.test(head)) return; const p = { path: l.k, kind: el.querySelector('video') ? 'video' : 'text' };
+    if (site === 'x.com') { p.handle = l.k.split('/')[1]; p.id = l.k.split('/').pop(); p.author = first(el) || p.handle; p.text = longest(el, '[lang]') || ''; if (p.kind === 'text' && el.querySelector('img[src*="/media/"]')) p.kind = 'image'; }
+    else if (site === 'instagram.com') { p.author = first(el); p.handle = p.author.replace(/[^\w.]/g, ''); p.text = longest(el) || 'Публикация ' + p.author; if (p.kind === 'text') p.kind = 'image'; }
+    else if (site === 'pinterest.com') { const im = el.querySelector('img') || l.a.querySelector('img'); p.id = l.k.replace(/\D/g, ''); p.path = ''; p.author = 'Pinterest'; p.text = cl((im && im.getAttribute('alt')) || l.a.getAttribute('aria-label') || '').replace(/^This (may contain|contains)( an image of)?:\s*/i, '') || 'Пин'; p.kind = 'image'; }
+    else { const hh = el.querySelector('h2,h3,h4,strong'); p.author = cl(hh ? hh.textContent : first(el)); p.text = longest(el, TQ) || longest(el); if (p.kind === 'text' && el.querySelector('img[src*="scontent"]')) p.kind = 'image'; }
+    if (p.text || p.path || p.id) P.push(p); });
+  // посты без открытой ссылки (LinkedIn, часть Facebook): только текст
+  if (site === 'linkedin.com' || site === 'facebook.com') A(TQ).forEach(function (t) { if (P.length >= 10 || used.some(function (u) { return u.contains(t); })) return; const text = cl(t.textContent); if (text.length < 20 || seen[text]) return; seen[text] = 1; const box = t.closest(UNIT) || t.parentElement; if (AD.test(cl(box.textContent).slice(0, 250))) return; const hh = box.querySelector('h2,h3,h4,strong'); P.push({ author: cl(hh ? hh.textContent : first(box)), path: '', text: text, kind: box.querySelector('video') ? 'video' : 'text' }); });
+  P.forEach(function (p) { p.author = (p.author || '').slice(0, 60); p.text = (p.text || '').slice(0, 260); });
+  return { site: site, posts: P };
 }
 function loadUser() {
   const u = { links: [], demo: true, shared: false };
@@ -650,11 +665,23 @@ document.getElementById('add').addEventListener('click', function () {
 elUrl.addEventListener('keydown', function (e) { if (e.key === 'Enter') document.getElementById('add').click(); });
 document.getElementById('openmine').addEventListener('click', function () { const on = elMine.style.display !== 'block'; elMine.style.display = on ? 'block' : 'none'; if (on) { elLinks.value = USER.links.join('\n'); elDemo.checked = USER.demo; elMsg.textContent = USER.shared ? 'Эта улица открыта по чужой ссылке. «Построить» сохранит её в твоём браузере.' : ''; } });
 document.getElementById('buildmine').addEventListener('click', function () { const l = cleanLinks(elLinks.value.split(/[\s,]+/)); saveUser(l, elDemo.checked || !l.length, l.length ? hostOf(l[0]) : ''); });
-document.getElementById('collect').addEventListener('click', function () { if (document.body.getAttribute('data-ext')) { document.getElementById('scan').click(); return; } elMine.style.display = 'block'; elLinks.value = USER.links.join('\n'); elDemo.checked = USER.demo; elMine.scrollTop = 0; const bm = document.getElementById('bm'); bm.style.outline = '3px solid #fff'; setTimeout(function () { bm.style.outline = ''; }, 2500); toast('Перетащи жёлтую кнопку на панель закладок и нажми её в своей соцсети.'); });
+const elBox = document.getElementById('collectbox'), elBoxMsg = document.getElementById('cbmsg');
+document.getElementById('collect').addEventListener('click', function () { if (document.body.getAttribute('data-ext')) { document.getElementById('scan').click(); return; } elBox.style.display = 'block'; elBoxMsg.textContent = ''; document.getElementById('cta').style.display = 'none'; });
+document.getElementById('cbx').addEventListener('click', function () { elBox.style.display = 'none'; });
+function takeFeed(html, plain) {
+  const res = html ? parseFeed(html, '') : { site: '', posts: [] };
+  if (!res.posts.length && plain) { const links = cleanLinks((plain.match(/https?:\/\/\S+/g) || []).join('\n')); if (links.length) { saveUser(USER.links.concat(links).slice(0, 40), USER.demo, ''); return true; } }
+  if (!res.posts.length) { elBoxMsg.textContent = 'Постов не нашлось. Скопируй всю страницу своей ленты: на ней ⌘A, потом ⌘C (в Windows Ctrl+A, Ctrl+C).'; return false; }
+  elBoxMsg.textContent = LABELS[res.site] + ': постов — ' + res.posts.length + '. Квартал добавлен. Можно вставить следующую сеть.';
+  window.postMessage({ type: 'feedstreet-posts', site: res.site, css: null, posts: res.posts }, '*'); return true;
+}
+window.addEventListener('paste', function (e) { const t = e.target; if (t && (t.id === 'url' || t.id === 'links')) return; const cd = e.clipboardData; if (!cd) return; const html = cd.getData('text/html'), plain = cd.getData('text/plain'); if (elBox.style.display !== 'block' && !/status\/\d|\/pin\/\d|instagram\.com\/|facebook\.com\/|linkedin\.com\//.test(html)) return; e.preventDefault(); elBox.style.display = 'block'; takeFeed(html, plain); });
+document.getElementById('cbpaste').addEventListener('click', function () { if (!navigator.clipboard || !navigator.clipboard.read) { elBoxMsg.textContent = 'Нажми ⌘V (в Windows Ctrl+V).'; return; } navigator.clipboard.read().then(function (items) { const it = items[0]; if (!it) return; const get = function (ty) { return it.types.indexOf(ty) >= 0 ? it.getType(ty).then(function (b) { return b.text(); }) : Promise.resolve(''); }; return Promise.all([get('text/html'), get('text/plain')]).then(function (r) { takeFeed(r[0], r[1]); }); }).catch(function () { elBoxMsg.textContent = 'Браузер не дал прочитать буфер. Нажми ⌘V (в Windows Ctrl+V).'; }); });
+window.__parseFeed = parseFeed;
 document.getElementById('scan').addEventListener('click', function () { appendScan.started = 1; window.postMessage({ type: 'feedstreet-scan' }, location.origin); toast('Сканирую твои ленты…'); });
 document.getElementById('autoscan').addEventListener('change', function (e) { try { localStorage.setItem('feedstreet.autoscan', e.target.checked ? '1' : '0'); } catch (er) {} });
 document.getElementById('clearmine').addEventListener('click', function () { try { localStorage.removeItem('feedstreet.scan'); localStorage.removeItem('feedstreet.demo'); } catch (e) {} saveUser([], true, ''); });
-(function () { const bm = document.getElementById('bm'); if (location.protocol === 'file:') { bm.removeAttribute('href'); bm.textContent = 'Закладка работает только с опубликованной страницы'; } else bm.setAttribute('href', 'javascript:(' + bmFn.toString() + ')(' + JSON.stringify(location.origin + location.pathname) + ')'); bm.addEventListener('click', function (e) { e.preventDefault(); toast('Не нажимай здесь: перетащи эту кнопку на панель закладок, потом нажми её на странице соцсети.'); }); try { const n = sessionStorage.getItem('feedstreet.note'); if (n) { sessionStorage.removeItem('feedstreet.note'); toast(n + '. Она стоит в начале улицы.'); } } catch (e) {} })();
+try { const n = sessionStorage.getItem('feedstreet.note'); if (n) { sessionStorage.removeItem('feedstreet.note'); toast(n + '. Она стоит в начале улицы.'); } } catch (e) {}
 setTimeout(function () { if (!document.body.getAttribute('data-ext') && !USER.links.length && !Object.keys(loadScan()).length) document.getElementById('cta').style.display = 'block'; }, 2500);
 document.getElementById('ctax').addEventListener('click', function () { document.getElementById('cta').style.display = 'none'; });
 document.getElementById('sharemine').addEventListener('click', function () {
