@@ -191,6 +191,8 @@ class CSS3DRenderer {
 
 		};
 
+		// мир в метрах слишком мал для CSS: при глубине в несколько единиц браузер перестаёт пропускать мышь к элементу
+		const CSSK = 100;
 		function epsilon( value ) {
 
 			return Math.abs( value ) < 1e-10 ? 0 : value;
@@ -214,9 +216,9 @@ class CSS3DRenderer {
 				epsilon( - elements[ 9 ] ) + ',' +
 				epsilon( elements[ 10 ] ) + ',' +
 				epsilon( elements[ 11 ] ) + ',' +
-				epsilon( elements[ 12 ] ) + ',' +
-				epsilon( - elements[ 13 ] ) + ',' +
-				epsilon( elements[ 14 ] ) + ',' +
+				epsilon( elements[ 12 ] * CSSK ) + ',' +
+				epsilon( - elements[ 13 ] * CSSK ) + ',' +
+				epsilon( elements[ 14 ] * CSSK ) + ',' +
 				epsilon( elements[ 15 ] ) +
 			')';
 
@@ -226,21 +228,21 @@ class CSS3DRenderer {
 
 			const elements = matrix.elements;
 			const matrix3d = 'matrix3d(' +
-				epsilon( elements[ 0 ] ) + ',' +
-				epsilon( elements[ 1 ] ) + ',' +
-				epsilon( elements[ 2 ] ) + ',' +
+				epsilon( elements[ 0 ] * CSSK ) + ',' +
+				epsilon( elements[ 1 ] * CSSK ) + ',' +
+				epsilon( elements[ 2 ] * CSSK ) + ',' +
 				epsilon( elements[ 3 ] ) + ',' +
-				epsilon( - elements[ 4 ] ) + ',' +
-				epsilon( - elements[ 5 ] ) + ',' +
-				epsilon( - elements[ 6 ] ) + ',' +
+				epsilon( - elements[ 4 ] * CSSK ) + ',' +
+				epsilon( - elements[ 5 ] * CSSK ) + ',' +
+				epsilon( - elements[ 6 ] * CSSK ) + ',' +
 				epsilon( - elements[ 7 ] ) + ',' +
-				epsilon( elements[ 8 ] ) + ',' +
-				epsilon( elements[ 9 ] ) + ',' +
-				epsilon( elements[ 10 ] ) + ',' +
+				epsilon( elements[ 8 ] * CSSK ) + ',' +
+				epsilon( elements[ 9 ] * CSSK ) + ',' +
+				epsilon( elements[ 10 ] * CSSK ) + ',' +
 				epsilon( elements[ 11 ] ) + ',' +
-				epsilon( elements[ 12 ] ) + ',' +
-				epsilon( elements[ 13 ] ) + ',' +
-				epsilon( elements[ 14 ] ) + ',' +
+				epsilon( elements[ 12 ] * CSSK ) + ',' +
+				epsilon( elements[ 13 ] * CSSK ) + ',' +
+				epsilon( elements[ 14 ] * CSSK ) + ',' +
 				epsilon( elements[ 15 ] ) +
 			')';
 

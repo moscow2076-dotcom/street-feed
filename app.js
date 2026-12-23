@@ -62,7 +62,7 @@ const sun = new T.DirectionalLight(0xfff2d8, 0.8); sun.position.set(-30, 60, 25)
 sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.06;
 (function (c) { c.left = -55; c.right = 55; c.top = 55; c.bottom = -55; c.near = 1; c.far = 220; c.updateProjectionMatrix(); })(sun.shadow.camera);
 const css = new T.CSS3DRenderer();
-css.domElement.style.cssText = 'position:absolute;top:0;left:0;pointer-events:none;z-index:10';
+css.domElement.style.cssText = 'position:absolute;top:0;left:0;pointer-events:none;z-index:10;overflow:hidden';
 document.body.appendChild(css.domElement);
 function resize() { const w = window.innerWidth, h = window.innerHeight; renderer.setSize(w, h, false); canvas.style.width = w + 'px'; canvas.style.height = h + 'px'; css.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
 window.addEventListener('resize', resize); resize();
